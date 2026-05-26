@@ -1,0 +1,204 @@
+/* Base Typography */
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.sticky-nav {
+  background: rgba(14, 41, 27, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: #466e4e;
+  z-index: 100;
+  width: 0%;
+  transition: width 0.1s ease-out;
+}
+
+@keyframes floatLeaf {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(10deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+.floating-leaf {
+  animation: floatLeaf 6s ease-in-out infinite;
+}
+
+.hero-island {
+  margin: 1.5rem;
+  border-radius: 2.5rem;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .hero-island {
+    margin: 0.75rem;
+    border-radius: 1.5rem;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.glass-dark-card {
+  background: rgba(14, 41, 27, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-item {
+  position: relative;
+}
+.nav-item::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background-color: #466e4e;
+  transition: width 0.3s ease;
+}
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(#466e4e 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+@keyframes loadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.ba-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(70, 110, 78, 0.3);
+  border-radius: 2px;
+  outline: none;
+}
+.ba-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #466e4e;
+  cursor: ew-resize;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+.ba-range-input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #466e4e;
+  cursor: ew-resize;
+  border: none;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.faq-answer {
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+.faq-item.open .faq-trigger {
+  background-color: #f4f7f4;
+}
+.faq-item.open {
+  border-color: rgba(70, 110, 78, 0.3);
+}
+
+.swiper-pagination-bullet {
+  background: rgba(70, 110, 78, 0.3) !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+  transition: all 0.3s ease;
+}
+.swiper-pagination-bullet-active {
+  background: #466e4e !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}
+.swiper-button-next,
+.swiper-button-prev {
+  color: #466e4e !important;
+  background: white;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(70, 110, 78, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  font-size: 16px !important;
+  font-weight: bold;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: #466e4e !important;
+  color: white !important;
+  transform: scale(1.05);
+}
+@media (max-width: 768px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none !important;
+  }
+}
